@@ -4,7 +4,7 @@ DFS::DFS(const std::shared_ptr<Graph> g) : Algorithm(g) {
 }
 
 std::optional<AlgorithmError> DFS::checkConditions(unsigned start) const {
-    if(m_graph == nullptr  || m_graph->getNodes().empty()) {
+    if(m_graph == nullptr || m_graph->getNodes().empty()) {
         return AlgorithmError{
             AlgorithmErrorType::GraphNotInitialized,
             "Graph is not initialized or empty."

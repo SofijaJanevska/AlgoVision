@@ -11,6 +11,13 @@ std::optional<AlgorithmError> Dijkstra::checkConditions(unsigned start) const {
         };
     }
 
+    if(!m_graph->isWeighted()) {
+        return AlgorithmError{
+            AlgorithmErrorType::GraphTypeInvalid,
+            "Graph type is invalid."
+        };
+    }
+
     auto nodes = m_graph->getNodes();
     if(nodes.find(start) == nodes.end()) {
         return AlgorithmError{
@@ -24,7 +31,7 @@ std::optional<AlgorithmError> Dijkstra::checkConditions(unsigned start) const {
         if(edge.getWeight() < 0) {
             return AlgorithmError{
                 AlgorithmErrorType::NegativeEdgeWeights,
-                "Graph contains edge with negative weight."
+                "Dijkstra cannot be applied to graphs with negative edge weights."
             };
         }
     }
